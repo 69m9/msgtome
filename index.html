@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ارسل ياعبد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #1a1e2b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #2d3345;
+            border-radius: 28px;
+            padding: 40px 35px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid #464e64;
+        }
+
+        h1 {
+            color: #f1f5f9;
+            font-size: 2.2rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 15px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #f87171;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: #1e2434;
+            border: 2px solid #3b4252;
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        input:hover, textarea:hover {
+            border-color: #6b7a94;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: #252d3f;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #7f8c9f;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .char-counter {
+            text-align: left;
+            color: #9aa8b9;
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+
+        .char-counter span {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .file-upload-section {
+            background: #1e2434;
+            border-radius: 16px;
+            padding: 20px;
+            border: 2px solid #3b4252;
+            margin-top: 15px;
+        }
+
+        .file-upload-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .file-upload-header i {
+            font-size: 1.5rem;
+        }
+
+        .file-upload-header span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .file-upload-header .optional-badge {
+            background: #565f73;
+            color: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: auto;
+        }
+
+        .file-upload-area {
+            background: #2d3345;
+            border: 2px dashed #565f73;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-area:hover {
+            border-color: #3b82f6;
+            background: #2f3a53;
+        }
+
+        .file-upload-area i {
+            display: block;
+            color: #3b82f6;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .file-upload-area .main-text {
+            color: #e2e8f0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        #file-info {
+            margin-top: 15px;
+            padding: 12px 15px;
+            background: #1e2434;
+            border-radius: 10px;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .remove-file {
+            color: #f87171;
+            cursor: pointer;
+            margin-right: auto;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(248, 113, 113, 0.15);
+        }
+
+        .remove-file:hover {
+            background: rgba(248, 113, 113, 0.25);
+        }
+
+        button {
+            width: 100%;
+            background: #3b82f6;
+            border: none;
+            border-radius: 14px;
+            padding: 16px 20px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+            border-bottom: 4px solid #1e4c8a;
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        button:disabled {
+            background: #4b5565;
+            border-bottom-color: #2d323f;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status-message {
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            font-size: 1rem;
+        }
+
+        .status-success {
+            background: #1b3324;
+            border: 2px solid #28a745;
+            color: #9ae6b4;
+            display: block;
+        }
+
+        .status-error {
+            background: #3b2123;
+            border: 2px solid #dc3545;
+            color: #f9b5af;
+            display: block;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>قول اللي تبيه ياقحبة</h1>
+        
+        <form id="messageForm" novalidate>
+            <div class="form-group">
+                <label class="required">الاسم</label>
+                <input type="text" id="name" maxlength="100" placeholder="مو لازم تكتب اسمك الحقيقي يالعبد" required>
+                <div class="char-counter"><span id="nameCount">0</span>/100</div>
+            </div>
+
+            <div class="form-group">
+                <label class="required">الرسالة</label>
+                <textarea id="message" maxlength="1800" placeholder="اكتب رسالتك هنا ياقحبة" required></textarea>
+                <div class="char-counter"><span id="messageCount">0</span>/1800</div>
+            </div>
+
+            <div class="form-group">
+                <div class="file-upload-section">
+                    <div class="file-upload-header">
+                        <i>📎</i>
+                        <span>الملفات</span>
+                        <div class="optional-badge">موب لازم (اختياري)</div>
+                    </div>
+                    
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <i>📂</i>
+                        <div class="main-text">اضغط او ارمي الملف زي حركه بن لادن</div>
+                    </div>
+                    
+                    <input type="file" id="file-input" accept="*/*">
+                    
+                    <div id="file-info" style="display: none;">
+                        <span id="file-name"></span>
+                        <span id="file-size"></span>
+                        <span class="remove-file" id="removeFile">×</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="sendBtn">زرق الرسالة</button>
+        </form>
+
+        <div id="status" class="status-message"></div>
+    </div>
+
+    <script>
+      // ادري انك شايف رابك الويبهوك... لو تلمسه بنيكك
+        const webhookURL = 'https://discord.com/api/webhooks/1480450983577518100/Q5BOmfkRw66GbS6qQNKdevloVKjKyHEUr2RgP-XAPQUOKaXAmxfWGcKpdjtrQ3DOrdZo';
+        
+        const nameInput = document.getElementById('name');
+        const messageInput = document.getElementById('message');
+        const nameCount = document.getElementById('nameCount');
+        const messageCount = document.getElementById('messageCount');
+        const fileInput = document.getElementById('file-input');
+        const fileInfo = document.getElementById('file-info');
+        const fileName = document.getElementById('file-name');
+        const fileSize = document.getElementById('file-size');
+        const removeFileBtn = document.getElementById('removeFile');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const sendBtn = document.getElementById('sendBtn');
+        const statusDiv = document.getElementById('status');
+        const form = document.getElementById('messageForm');
+
+        nameInput.addEventListener('input', function() {
+            nameCount.textContent = this.value.length;
+        });
+
+        messageInput.addEventListener('input', function() {
+            messageCount.textContent = this.value.length;
+        });
+
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+        
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#3b82f6';
+            fileUploadArea.style.background = '#2f3a53';
+        });
+
+        fileUploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#565f73';
+            fileUploadArea.style.background = '#2d3345';
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = '#565f73';
+            fileUploadArea.style.background = '#2d3345';
+            
+            if (e.dataTransfer.files.length) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', function(e) {
+            if (this.files.length) {
+                handleFileSelect(this.files[0]);
+            }
+        });
+
+        removeFileBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            resetFileInput();
+        });
+
+        function handleFileSelect(file) {
+            const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            const maxSizeMB = 8;
+            
+            if (file.size > maxSizeMB * 1024 * 1024) {
+                showStatus(`حجم الملف كبير زي مكوتك (${fileSizeMB} MB). الحد الأقصى ${maxSizeMB} MB`, 'error');
+                resetFileInput();
+                return;
+            }
+
+            fileName.textContent = `${file.name}`;
+            fileSize.textContent = `(${fileSizeMB} MB)`;
+            fileInfo.style.display = 'flex';
+            
+            fileUploadArea.style.background = '#2f3a53';
+            fileUploadArea.style.borderColor = '#3b82f6';
+        }
+
+        function resetFileInput() {
+            fileInput.value = '';
+            fileInfo.style.display = 'none';
+            fileName.textContent = '';
+            fileSize.textContent = '';
+            fileUploadArea.style.background = '#2d3345';
+            fileUploadArea.style.borderColor = '#565f73';
+        }
+
+        function validateForm() {
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
+
+            if (!name) {
+                showStatus('حط اسمك ياكسمك', 'error');
+                nameInput.focus();
+                return false;
+            }
+
+            if (!message) {
+                showStatus('حط رسالة ياكسمك', 'error');
+                messageInput.focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
+            const file = fileInput.files[0];
+
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'صبر... قاعد ازرق الرساله فيك';
+
+            try {
+                if (file) {
+                    await sendWithFile(name, message, file);
+                } else {
+                    await sendWithoutFile(name, message);
+                }
+                
+                showStatus('زرقت الرساله فيك طبعا', 'success');
+                form.reset();
+                resetFileInput();
+                nameCount.textContent = '0';
+                messageCount.textContent = '0';
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus('صار خطأ... مدري بس اكيد بسبب كسمك', 'error');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'زرق الرسالة';
+            }
+        });
+
+        async function sendWithoutFile(name, message) {
+            const payload = {
+                embeds: [{
+                    author: { name: name },
+                    title: 'الرسالة:',
+                    description: message,
+                    color: 2818303,
+                    timestamp: new Date().toISOString(),
+                    footer: {
+                        text: 'رسالة زانية'
+                    }
+                }]
+            };
+
+            const response = await fetch(webhookURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) throw new Error('HTTP error ' + response.status);
+        }
+
+        async function sendWithFile(name, message, file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            const embedPayload = {
+                embeds: [{
+                    author: { name: name },
+                    title: 'الرسالة:',
+                    description: message,
+                    color: 2818303,
+                    timestamp: new Date().toISOString(),
+                    footer: {
+                        text: 'رسالة زانية'
+                    }
+                }]
+            };
+            
+            formData.append('payload_json', JSON.stringify(embedPayload));
+
+            const response = await fetch(webhookURL, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) throw new Error('HTTP error ' + response.status);
+        }
+
+        function showStatus(text, type) {
+            statusDiv.textContent = text;
+            statusDiv.className = `status-message status-${type}`;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        form.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
